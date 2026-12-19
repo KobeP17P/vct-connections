@@ -21,6 +21,8 @@ export interface Puzzle {
   groups: [Group, Group, Group, Group];
   author?: string;
   notes?: string;
+  /** Missed daily that stays open to everyone for the catch-up week. */
+  catchUp?: boolean;
 }
 
 export interface PuzzleProgress {

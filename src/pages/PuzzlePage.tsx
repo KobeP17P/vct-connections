@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { RequireEditor } from "../components/AccountGate";
 import { GameView } from "../components/GameView";
 import { usePuzzleCatalog } from "../components/PuzzleCatalog";
+import { isCatchUpOpen } from "../game/catchUp";
 import { formatDisplayDate, formatLocalDate } from "../game/daily";
 
 const ARCHIVE_LOCK =
@@ -58,15 +59,18 @@ export function PuzzlePage() {
     );
   }
 
+  const catchUpOpen = isCatchUpOpen(puzzle);
   const game = (
     <GameView
       key={puzzle.id}
       puzzle={puzzle}
-      badge={puzzle.date === todayKey ? "Daily" : "Archive"}
+      badge={
+        puzzle.date === todayKey ? "Daily" : catchUpOpen ? "Catch-up" : "Archive"
+      }
     />
   );
 
-  if (puzzle.date === todayKey) return game;
+  if (puzzle.date === todayKey || catchUpOpen) return game;
 
   return (
     <RequireEditor

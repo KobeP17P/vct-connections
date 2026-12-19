@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth, useSession } from "@clerk/react";
-import { AccountGate, RequireAccount } from "../components/AccountGate";
 import { usePlayableArchive } from "../components/PuzzleCatalog";
 import { canOpenEditorUi } from "../auth/editor";
+import { isClerkConfigured } from "../auth/clerk";
+import { isCatchUpOpen } from "../game/catchUp";
 import { formatDisplayDate, formatLocalDate } from "../game/daily";
 import { RankLabel } from "../components/RankLabel";
 import { commsRankFromResult } from "../game/ranks";
@@ -17,33 +18,51 @@ import {
 import { createClerkSupabaseClient, isSupabaseConfigured } from "../lib/supabase";
 
 export function ArchivePage() {
+  if (!isClerkConfigured()) {
+    return <ArchiveList signedIn={false} userId={null} sessionToken={null} />;
+  }
+  return <ArchiveWithAuth />;
+}
+
+function ArchiveWithAuth() {
+  const { isSignedIn, userId } = useAuth();
+  const { session } = useSession();
+  const sessionToken = useCallback(() => {
+    if (!session) return Promise.resolve(null);
+    return session.getToken();
+  }, [session]);
   return (
-    <RequireAccount
-      title="Archive"
-      signedOutBody="Sign in with Google to see the rank you earned each day. Today's puzzle stays open without an account."
-    >
-      <ArchiveList />
-    </RequireAccount>
+    <ArchiveList
+      signedIn={Boolean(isSignedIn)}
+      userId={userId ?? null}
+      sessionToken={session ? sessionToken : null}
+    />
   );
 }
 
-function ArchiveList() {
+function ArchiveList({
+  signedIn,
+  userId,
+  sessionToken,
+}: {
+  signedIn: boolean;
+  userId: string | null;
+  sessionToken: (() => Promise<string | null>) | null;
+}) {
   const archive = usePlayableArchive();
   const todayKey = formatLocalDate();
-  const { isSignedIn, userId } = useAuth();
-  const { session } = useSession();
   const isEditor = canOpenEditorUi(userId);
   const [history, setHistory] = useState<DailyRankRow[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(isSupabaseConfigured());
+  const [loading, setLoading] = useState(signedIn && isSupabaseConfigured());
 
   const client = useMemo(() => {
-    if (!isSupabaseConfigured() || !session) return null;
-    return createClerkSupabaseClient(() => session.getToken());
-  }, [session]);
+    if (!isSupabaseConfigured() || !sessionToken) return null;
+    return createClerkSupabaseClient(sessionToken);
+  }, [sessionToken]);
 
   useEffect(() => {
-    if (!isSignedIn || !client) {
+    if (!signedIn || !client) {
       setLoading(false);
       return;
     }
@@ -59,22 +78,14 @@ function ArchiveList() {
     return () => {
       active = false;
     };
-  }, [client, isSignedIn]);
+  }, [client, signedIn]);
 
   const days = useMemo(
     () => buildArchiveDays(archive, history),
     [archive, history],
   );
-  const neverPlayed = missedEveryDaily(days);
-
-  if (!isSupabaseConfigured()) {
-    return (
-      <AccountGate
-        title="Archive"
-        body="Supabase is not configured yet, so daily ranks cannot be loaded."
-      />
-    );
-  }
+  const neverPlayed = signedIn && missedEveryDaily(days);
+  const catchUpOpen = days.some((day) => isCatchUpOpen(day.puzzle));
 
   return (
     <div className="mx-auto max-w-[390px]">
@@ -83,11 +94,22 @@ function ArchiveList() {
           Archive
         </h1>
         <p className="mt-2 font-body text-sm text-comms-muted">
-          The rank you earned each day since launch.
-          {isEditor
-            ? " As editor you can open any day and play it again."
-            : " Past puzzles cannot be replayed."}
+          {signedIn
+            ? "The rank you earned each day since launch."
+            : "Past dailies."}
         </p>
+        <p className="mt-1 font-body text-sm text-comms-muted">
+          {catchUpOpen
+            ? "Missed days stay playable through December 25."
+            : isEditor
+              ? "As editor you can open any day and play it again."
+              : "Past puzzles cannot be replayed."}
+        </p>
+        {!signedIn && isClerkConfigured() ? (
+          <p className="mt-2 font-body text-sm text-comms-muted">
+            Sign in with Google to see the rank you earned each day.
+          </p>
+        ) : null}
       </header>
 
       {loading ? (
@@ -112,14 +134,20 @@ function ArchiveList() {
           ) : null}
 
           <ul className="flex flex-col gap-2">
-            {days.map((day) => (
-              <ArchiveDay
-                key={day.puzzle.id}
-                day={day}
-                isToday={day.puzzle.date === todayKey}
-                canReplay={isEditor || day.puzzle.date === todayKey}
-              />
-            ))}
+            {days.map((day) => {
+              const isToday = day.puzzle.date === todayKey;
+              const playableCatchUp = isCatchUpOpen(day.puzzle);
+              return (
+                <ArchiveDay
+                  key={day.puzzle.id}
+                  day={day}
+                  isToday={isToday}
+                  playableCatchUp={playableCatchUp}
+                  canReplay={isEditor || isToday || playableCatchUp}
+                  signedIn={signedIn}
+                />
+              );
+            })}
           </ul>
         </>
       )}
@@ -130,11 +158,15 @@ function ArchiveList() {
 function ArchiveDay({
   day,
   isToday,
+  playableCatchUp,
   canReplay,
+  signedIn,
 }: {
   day: ArchiveDayView;
   isToday: boolean;
+  playableCatchUp: boolean;
   canReplay: boolean;
+  signedIn: boolean;
 }) {
   const title = (
     <div>
@@ -143,6 +175,11 @@ function ArchiveDay({
         {isToday ? (
           <span className="ml-2 font-body text-xs font-semibold uppercase tracking-wide text-comms-accent">
             Today
+          </span>
+        ) : null}
+        {playableCatchUp ? (
+          <span className="ml-2 font-body text-xs font-semibold uppercase tracking-wide text-comms-accent">
+            Playable
           </span>
         ) : null}
       </p>
@@ -158,9 +195,13 @@ function ArchiveDay({
       )}
       className="text-xl"
     />
-  ) : (
+  ) : signedIn ? (
     <p className="font-body text-xs font-semibold uppercase tracking-wide text-comms-muted">
       You haven&apos;t played
+    </p>
+  ) : canReplay ? null : (
+    <p className="font-body text-xs font-semibold uppercase tracking-wide text-comms-muted">
+      Locked
     </p>
   );
 
@@ -176,7 +217,11 @@ function ArchiveDay({
       {canReplay ? (
         <Link
           to={isToday ? "/" : `/puzzle/${day.puzzle.id}`}
-          className="block rounded-sm bg-comms-tile px-4 py-3 transition hover:brightness-110"
+          className={`block rounded-sm px-4 py-3 transition hover:brightness-110 ${
+            playableCatchUp
+              ? "border border-comms-accent/50 bg-comms-tile"
+              : "bg-comms-tile"
+          }`}
         >
           {body}
         </Link>

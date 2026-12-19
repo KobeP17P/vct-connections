@@ -19,8 +19,10 @@ export function canAccessPastPuzzle(
   userId: string | null | undefined,
   puzzleDate: string,
   today: string,
+  catchUpOpen = false,
 ): boolean {
   if (puzzleDate > today) return false;
   if (puzzleDate === today) return true;
+  if (catchUpOpen) return true;
   return canOpenEditorUi(userId);
 }

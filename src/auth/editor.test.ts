@@ -15,5 +15,8 @@ describe("editor access", () => {
       false,
     );
     expect(canAccessPastPuzzle(null, "2026-11-22", "2026-11-21")).toBe(false);
+    expect(canAccessPastPuzzle(null, "2026-12-10", "2026-12-18", true)).toBe(
+      true,
+    );
   });
 });

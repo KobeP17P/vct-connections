@@ -14,6 +14,7 @@ interface Puzzle {
   id: number;
   date: string;
   groups: Group[];
+  catchUp?: boolean;
 }
 
 function fail(messages: string[]): never {
@@ -45,6 +46,10 @@ function validate(puzzles: Puzzle[]): string[] {
       );
     } else {
       seenIds.set(puzzle.id, puzzleIndex);
+    }
+
+    if (puzzle.catchUp != null && typeof puzzle.catchUp !== "boolean") {
+      errors.push(`${label}: catchUp must be a boolean`);
     }
 
     if (typeof puzzle.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(puzzle.date)) {
