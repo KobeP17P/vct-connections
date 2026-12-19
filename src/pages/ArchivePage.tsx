@@ -96,7 +96,7 @@ function ArchiveList({
         <p className="mt-2 font-body text-sm text-comms-muted">
           {signedIn
             ? "The rank you earned each day since launch."
-            : "Every daily since launch."}{" "}
+            : "Past dailies since launch."}{" "}
           {catchUpOpen
             ? `Missed days stay playable through ${catchUpWindowLabel()}.`
             : isEditor
@@ -193,9 +193,13 @@ function ArchiveDay({
       )}
       className="text-xl"
     />
-  ) : (
+  ) : signedIn ? (
     <p className="font-body text-xs font-semibold uppercase tracking-wide text-comms-muted">
-      {signedIn ? "You haven't played" : playableCatchUp || isToday ? "Open" : "Locked"}
+      You haven&apos;t played
+    </p>
+  ) : canReplay ? null : (
+    <p className="font-body text-xs font-semibold uppercase tracking-wide text-comms-muted">
+      Locked
     </p>
   );
 
