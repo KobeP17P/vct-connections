@@ -4,7 +4,7 @@ import { useAuth, useSession } from "@clerk/react";
 import { usePlayableArchive } from "../components/PuzzleCatalog";
 import { canOpenEditorUi } from "../auth/editor";
 import { isClerkConfigured } from "../auth/clerk";
-import { catchUpWindowLabel, isCatchUpOpen } from "../game/catchUp";
+import { isCatchUpOpen } from "../game/catchUp";
 import { formatDisplayDate, formatLocalDate } from "../game/daily";
 import { RankLabel } from "../components/RankLabel";
 import { commsRankFromResult } from "../game/ranks";
@@ -98,7 +98,7 @@ function ArchiveList({
             ? "The rank you earned each day since launch."
             : "Past dailies."}{" "}
           {catchUpOpen
-            ? `Missed days stay playable through ${catchUpWindowLabel()}.`
+            ? "Missed days stay playable through December 25."
             : isEditor
               ? "As editor you can open any day and play it again."
               : "Past puzzles cannot be replayed."}
