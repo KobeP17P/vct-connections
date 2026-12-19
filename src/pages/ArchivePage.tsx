@@ -96,7 +96,9 @@ function ArchiveList({
         <p className="mt-2 font-body text-sm text-comms-muted">
           {signedIn
             ? "The rank you earned each day since launch."
-            : "Past dailies."}{" "}
+            : "Past dailies."}
+        </p>
+        <p className="mt-1 font-body text-sm text-comms-muted">
           {catchUpOpen
             ? "Missed days stay playable through December 25."
             : isEditor
