@@ -82,5 +82,292 @@
         "words": ["EDward Gaming", "Bilibili Gaming", "FunPlus Phoenix", "Trace Esports"]
       }
     ]
+  },
+  {
+    "id": 36,
+    "date": "2026-12-10",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herrings: Phoenix is fire-themed, and FunPlus Phoenix hides the same word.",
+    "groups": [
+      {
+        "category": "DUELISTS",
+        "difficulty": 1,
+        "words": ["Phoenix", "Jett", "Reyna", "Neon"]
+      },
+      {
+        "category": "INITIATORS",
+        "difficulty": 2,
+        "words": ["Sova", "Skye", "Fade", "Gekko"]
+      },
+      {
+        "category": "MASTERS WINNERS",
+        "difficulty": 3,
+        "words": ["Sentinels", "Gambit", "OpTic", "FunPlus Phoenix"]
+      },
+      {
+        "category": "___ FIRE",
+        "difficulty": 4,
+        "words": ["Hell", "Wild", "Rapid", "Cross"]
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "date": "2026-12-12",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herring: Map looks like it belongs with the map names.",
+    "groups": [
+      {
+        "category": "MAPS",
+        "difficulty": 1,
+        "words": ["Haven", "Bind", "Lotus", "Abyss"]
+      },
+      {
+        "category": "CONTROLLERS",
+        "difficulty": 2,
+        "words": ["Omen", "Viper", "Clove", "Harbor"]
+      },
+      {
+        "category": "CHAMPIONS WINNERS",
+        "difficulty": 3,
+        "words": ["Acend", "LOUD", "NRG", "Evil Geniuses"]
+      },
+      {
+        "category": "ADD AN S",
+        "difficulty": 4,
+        "words": ["Map", "Rank", "Ace", "Ult"]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "date": "2026-12-13",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herring: Icebox is a map, not an OUT word.",
+    "groups": [
+      {
+        "category": "MAPS OUT OF THE POOL",
+        "difficulty": 1,
+        "words": ["Ascent", "Breeze", "Fracture", "Icebox"]
+      },
+      {
+        "category": "MAPS IN THE POOL",
+        "difficulty": 2,
+        "words": ["Corrode", "Summit", "Sunset", "Haven"]
+      },
+      {
+        "category": "WEAPONS",
+        "difficulty": 3,
+        "words": ["Vandal", "Phantom", "Operator", "Sheriff"]
+      },
+      {
+        "category": "___ OUT",
+        "difficulty": 4,
+        "words": ["Knock", "Hang", "Black", "Try"]
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "date": "2026-12-14",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herring: Sage is a sentinel and also an everyday word.",
+    "groups": [
+      {
+        "category": "SENTINELS",
+        "difficulty": 1,
+        "words": ["Sage", "Cypher", "Killjoy", "Vyse"]
+      },
+      {
+        "category": "DUELISTS",
+        "difficulty": 2,
+        "words": ["Raze", "Yoru", "Iso", "Waylay"]
+      },
+      {
+        "category": "ALSO EVERYDAY WORDS",
+        "difficulty": 3,
+        "words": ["Breach", "Harbor", "Clove", "Fade"]
+      },
+      {
+        "category": "BEFORE SHOT",
+        "difficulty": 4,
+        "words": ["Head", "Slap", "Jump", "Bank"]
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "date": "2026-12-15",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herring: Tokyo hosted Masters, not a Japanese team name.",
+    "groups": [
+      {
+        "category": "JAPAN TEAMS",
+        "difficulty": 1,
+        "words": ["ZETA", "DFM", "VARREL", "Northeption"]
+      },
+      {
+        "category": "KOREA TEAMS",
+        "difficulty": 2,
+        "words": ["T1", "DRX", "Gen.G", "Nongshim"]
+      },
+      {
+        "category": "BRAZIL TEAMS",
+        "difficulty": 3,
+        "words": ["LOUD", "FURIA", "MIBR", "2Game"]
+      },
+      {
+        "category": "HOST CITIES",
+        "difficulty": 4,
+        "words": ["Tokyo", "Madrid", "Paris", "London"]
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "date": "2026-12-16",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herring: Icebox is a map, not a BOX compound starter.",
+    "groups": [
+      {
+        "category": "MASTERS WINNERS",
+        "difficulty": 1,
+        "words": ["Fnatic", "Gen.G", "T1", "Paper Rex"]
+      },
+      {
+        "category": "CHAMPIONS WINNERS",
+        "difficulty": 2,
+        "words": ["Acend", "LOUD", "NRG", "EDward Gaming"]
+      },
+      {
+        "category": "MAPS",
+        "difficulty": 3,
+        "words": ["Split", "Pearl", "Icebox", "Breeze"]
+      },
+      {
+        "category": "___ BOX",
+        "difficulty": 4,
+        "words": ["Ice", "Boom", "Chat", "Sand"]
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "date": "2026-12-17",
+    "author": "COMMS",
+    "catchUp": true,
+    "notes": "Red herring: Paper Rex is Pacific, not a China team.",
+    "groups": [
+      {
+        "category": "AMERICAS TEAMS",
+        "difficulty": 1,
+        "words": ["Sentinels", "Cloud9", "100 Thieves", "Leviatan"]
+      },
+      {
+        "category": "EMEA TEAMS",
+        "difficulty": 2,
+        "words": ["Fnatic", "Team Liquid", "Team Heretics", "Karmine Corp"]
+      },
+      {
+        "category": "PACIFIC TEAMS",
+        "difficulty": 3,
+        "words": ["Paper Rex", "DRX", "T1", "Global Esports"]
+      },
+      {
+        "category": "CHINA TEAMS",
+        "difficulty": 4,
+        "words": ["EDward Gaming", "Bilibili Gaming", "All Gamers", "Trace Esports"]
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "date": "2026-12-18",
+    "author": "COMMS",
+    "notes": "Red herring: Icebox is a map whose name starts with a cold word.",
+    "groups": [
+      {
+        "category": "PAST MAPS",
+        "difficulty": 1,
+        "words": ["Icebox", "Breeze", "Pearl", "Split"]
+      },
+      {
+        "category": "CONTROLLERS",
+        "difficulty": 2,
+        "words": ["Brimstone", "Astra", "Viper", "Miks"]
+      },
+      {
+        "category": "INITIATORS",
+        "difficulty": 3,
+        "words": ["Breach", "KAY/O", "Tejo", "Sova"]
+      },
+      {
+        "category": "COLD WORDS",
+        "difficulty": 4,
+        "words": ["Ice", "Frost", "Chill", "Freeze"]
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "date": "2026-12-19",
+    "author": "COMMS",
+    "notes": "Red herring: Berlin hosted both a Masters and Champions, so it is left off.",
+    "groups": [
+      {
+        "category": "DUELISTS",
+        "difficulty": 1,
+        "words": ["Phoenix", "Neon", "Iso", "Hush"]
+      },
+      {
+        "category": "SENTINELS",
+        "difficulty": 2,
+        "words": ["Chamber", "Deadlock", "Veto", "Sage"]
+      },
+      {
+        "category": "MASTERS HOST CITIES",
+        "difficulty": 3,
+        "words": ["Tokyo", "Madrid", "Bangkok", "Toronto"]
+      },
+      {
+        "category": "CHAMPIONS HOST CITIES",
+        "difficulty": 4,
+        "words": ["Istanbul", "Seoul", "Paris", "Shanghai"]
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "date": "2026-12-20",
+    "author": "COMMS",
+    "notes": "Red herring: Deadlock is a sentinel, not a LOCK compound starter.",
+    "groups": [
+      {
+        "category": "WEAPONS",
+        "difficulty": 1,
+        "words": ["Ghost", "Sheriff", "Operator", "Vandal"]
+      },
+      {
+        "category": "SENTINELS",
+        "difficulty": 2,
+        "words": ["Deadlock", "Cypher", "Killjoy", "Chamber"]
+      },
+      {
+        "category": "MAPS",
+        "difficulty": 3,
+        "words": ["Lotus", "Bind", "Corrode", "Summit"]
+      },
+      {
+        "category": "___ LOCK",
+        "difficulty": 4,
+        "words": ["Grid", "Dead", "Key", "Wed"]
+      }
+    ]
   }
 ]
